@@ -3,6 +3,7 @@ with latest as (
     qualify row_number() over (partition by id order by _fivetran_synced desc) = 1
 )
 
+
 select
     id::number                         as customer_id,
     lower(trim(email))                 as email,            -- PII: never exposed beyond staging
@@ -16,3 +17,4 @@ select
     coalesce(_fivetran_deleted, false) as is_deleted,
     _fivetran_synced                   as synced_at
 from latest
+
