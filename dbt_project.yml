@@ -36,5 +36,5 @@ seeds:
 
 # store failing rows of every test in <schema>_dbt_test__audit for triage
 data_tests:
-  +store_failures: false
-  +severity: warn
+  +store_failures: true
+  +severity: error
